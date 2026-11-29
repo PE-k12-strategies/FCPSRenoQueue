@@ -11,6 +11,4 @@ export const appConfig = {
   title: 'Fairfax County Public Schools: Renovation Queue Criteria',
   intro:
     "This dashboard shows the metrics behind each school's place in the district's renovation queue intended to give a clear, transparent view of how priorities are set.",
-  introNote:
-    'Note: This is a DRAFT webtool, the data and functionality is intended only for internal review.',
 } as const

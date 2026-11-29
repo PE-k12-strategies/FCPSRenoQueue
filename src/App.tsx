@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react'
-import { PasswordGate } from './components/auth/PasswordGate'
+import { EditionShell } from '@edition/shell'
 import { DashboardLayout } from './components/layout/DashboardLayout'
 import { SchoolMap } from './components/map/SchoolMap'
 import type { SelectedSchool } from './components/map/SchoolPopup'
@@ -146,9 +146,9 @@ function AppContent() {
 
 function App() {
   return (
-    <PasswordGate>
+    <EditionShell>
       <AppContent />
-    </PasswordGate>
+    </EditionShell>
   )
 }
 

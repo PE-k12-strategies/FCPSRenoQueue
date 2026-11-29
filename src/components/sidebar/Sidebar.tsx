@@ -1,13 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { AccountMenu, DraftNote, QueueMetricEditor } from '@edition/sidebar'
 import { appConfig } from '../../config/appConfig'
-import {
-  defaultQueueMetricWeights,
-  defaultQueueSubMetricWeights,
-  type QueueMetricId,
-  type QueueMetricWeights,
-  type QueueSubMetricId,
-  type QueueSubMetricWeights,
-} from '../../config/queueMetrics'
 import {
   summarizeCapacityUtilization,
   summarizeFacilitySuitability,
@@ -23,7 +16,6 @@ import type { SchoolFeatureCollection } from '../../types/data'
 import type { SelectedSchool } from '../map/SchoolPopup'
 import footerBrandLogo from '../../assets/branding/perkins-eastman-logo.png'
 import { DistrictOverview } from './DistrictOverview'
-import { MetricWeightsTable } from './MetricWeightsTable'
 import { SchoolBrowseList } from './SchoolBrowseList'
 import './Sidebar.css'
 
@@ -52,12 +44,6 @@ export function Sidebar({
   capacityFilter,
   onCapacityFilterChange,
 }: Props) {
-  const [weights, setWeights] = useState<QueueMetricWeights>(
-    defaultQueueMetricWeights,
-  )
-  const [subWeights, setSubWeights] = useState<QueueSubMetricWeights>(
-    defaultQueueSubMetricWeights,
-  )
   const [listOpen, setListOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(-1)
   const searchWrapRef = useRef<HTMLDivElement>(null)
@@ -109,24 +95,6 @@ export function Sidebar({
     setActiveIndex(-1)
   }
 
-  const onWeightChange = (id: QueueMetricId, value: number) => {
-    setWeights((prev) => ({ ...prev, [id]: value }))
-  }
-
-  const onSubChange = (
-    parent: 'facilitiesCondition' | 'facilitiesSuitability',
-    id: QueueSubMetricId,
-    value: number,
-  ) => {
-    setSubWeights((prev) => ({
-      ...prev,
-      [parent]: {
-        ...prev[parent],
-        [id]: value,
-      },
-    }))
-  }
-
   return (
     <aside className="sidebar" aria-label="Project criteria">
       <div className="sidebar-inner">
@@ -143,7 +111,7 @@ export function Sidebar({
             </div>
           </div>
           <p className="sidebar-intro">{appConfig.intro}</p>
-          <p className="sidebar-intro-note">{appConfig.introNote}</p>
+          <DraftNote />
         </header>
 
         <div className="sidebar-search-label" ref={searchWrapRef}>
@@ -284,19 +252,7 @@ export function Sidebar({
         />
 
         <div className="sidebar-body">
-          <h2 className="sidebar-section-title" id="queue-metric-title">
-            Renovation Queue Metric
-          </h2>
-          <p className="sidebar-section-copy">
-            Adjust how each metric contributes to the renovation queue. Expand a
-            metric to set its submetric and adjust its weights.
-          </p>
-          <MetricWeightsTable
-            weights={weights}
-            subWeights={subWeights}
-            onChange={onWeightChange}
-            onSubChange={onSubChange}
-          />
+          <QueueMetricEditor />
 
           <DistrictOverview
             suitability={suitability}
@@ -309,6 +265,7 @@ export function Sidebar({
         </div>
 
         <footer className="sidebar-footer">
+          <AccountMenu />
           <img
             className="sidebar-footer-logo"
             src={footerBrandLogo}

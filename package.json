@@ -4,10 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node ./node_modules/vite/bin/vite.js",
-    "build": "node ./node_modules/typescript/lib/tsc.js -b && node ./node_modules/vite/bin/vite.js build",
+    "dev": "node ./node_modules/vite/bin/vite.js --mode admin",
+    "dev:admin": "node ./node_modules/vite/bin/vite.js --mode admin",
+    "dev:public": "node ./node_modules/vite/bin/vite.js --mode public",
+    "build": "node ./node_modules/typescript/lib/tsc.js -b && node ./node_modules/vite/bin/vite.js build --mode admin",
+    "build:admin": "node ./node_modules/typescript/lib/tsc.js -b && node ./node_modules/vite/bin/vite.js build --mode admin",
+    "build:public": "node ./node_modules/typescript/lib/tsc.js -b && node ./node_modules/vite/bin/vite.js build --mode public --outDir dist-public",
+    "build:both": "node ./node_modules/typescript/lib/tsc.js -b && node ./node_modules/vite/bin/vite.js build --mode admin && node ./node_modules/vite/bin/vite.js build --mode public --outDir dist-public",
     "lint": "eslint .",
-    "preview": "node ./node_modules/vite/bin/vite.js preview",
+    "preview": "node ./node_modules/vite/bin/vite.js preview --mode admin",
+    "preview:public": "node ./node_modules/vite/bin/vite.js preview --mode public --outDir dist-public",
     "push:server": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/push-to-server.ps1"
   },
   "dependencies": {

@@ -1,4 +1,4 @@
-.password-gate {
+.auth-gate {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12,7 +12,7 @@
     radial-gradient(ellipse 90% 70% at 100% 100%, var(--shell-tint-2), transparent 48%);
 }
 
-.password-gate-card {
+.auth-gate-card {
   width: min(100%, 24rem);
   padding: 1.5rem 1.4rem 1.35rem;
   border: 1px solid var(--sidebar-border);
@@ -21,7 +21,7 @@
   box-shadow: var(--inset-shadow);
 }
 
-.password-gate-logo {
+.auth-gate-logo {
   display: block;
   width: auto;
   max-width: 9rem;
@@ -30,7 +30,7 @@
   object-fit: contain;
 }
 
-.password-gate-title {
+.auth-gate-title {
   margin: 0 0 0.35rem;
   font-size: 1.05rem;
   font-weight: 700;
@@ -39,20 +39,20 @@
   color: var(--sidebar-heading);
 }
 
-.password-gate-copy {
+.auth-gate-copy {
   margin: 0 0 1.15rem;
   font-size: 0.82rem;
   line-height: 1.5;
   color: var(--sidebar-muted);
 }
 
-.password-gate-form {
+.auth-gate-form {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
 }
 
-.password-gate-label {
+.auth-gate-label {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -60,7 +60,7 @@
   color: var(--sidebar-muted);
 }
 
-.password-gate-input {
+.auth-gate-input {
   width: 100%;
   box-sizing: border-box;
   min-height: 2.5rem;
@@ -73,25 +73,34 @@
   color: var(--sidebar-heading);
 }
 
-.password-gate-input:focus {
+.auth-gate-input:focus {
   outline: none;
   border-color: var(--focus-ring);
   box-shadow: 0 0 0 2px rgba(154, 52, 18, 0.18);
 }
 
-.password-gate-input:focus-visible {
+.auth-gate-input:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
 }
 
-.password-gate-error {
+.auth-gate-error {
   margin: 0;
   font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1.45;
   color: var(--danger-text);
 }
 
-.password-gate-submit {
+.auth-gate-note {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--sidebar-heading);
+}
+
+.auth-gate-submit {
   min-height: 2.5rem;
   margin-top: 0.2rem;
   padding: 0.55rem 0.9rem;
@@ -105,11 +114,46 @@
   cursor: pointer;
 }
 
-.password-gate-submit:hover {
+.auth-gate-submit:hover {
   background: #000;
 }
 
-.password-gate-submit:focus-visible {
+.auth-gate-submit:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+.auth-gate-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.auth-gate-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0.15rem 0 0;
+}
+
+.auth-gate-text-button {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sidebar-heading);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.auth-gate-text-button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.auth-gate-text-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }

@@ -19,7 +19,12 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+
+    "paths": {
+      "@edition/shell": ["./src/edition/shell.admin.tsx"],
+      "@edition/sidebar": ["./src/edition/sidebar.admin.tsx"]
+    }
   },
   "include": ["src"]
 }

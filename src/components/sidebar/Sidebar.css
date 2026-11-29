@@ -41,11 +41,82 @@
   color: var(--sidebar-muted);
 }
 
+.sidebar-save-status {
+  margin: 0.35rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sidebar-muted);
+}
+
+.sidebar-save-status.is-error {
+  color: var(--danger-text);
+}
+
+.sidebar-save-retry {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.sidebar-save-retry:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .sidebar-footer {
   flex-shrink: 0;
   padding: 0.75rem 0 1rem;
   background: #fff;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sidebar-account-email {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--sidebar-muted);
+}
+
+.sidebar-account-signout {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  padding: 0.2rem 0;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--sidebar-heading);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.sidebar-account-signout:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sidebar-account-signout:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .sidebar-footer-logo {

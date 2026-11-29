@@ -19,7 +19,15 @@ export function getSupabase(): SupabaseClient {
   const configError = getSupabaseConfigError()
   if (configError) throw new Error(configError)
   if (!client) {
-    client = createClient(url!.trim(), publishableKey!.trim())
+    // Implicit flow is the JavaScript default and matches Supabase's default
+    // confirmation and recovery emails. Keep it: PKCE needs different templates.
+    client = createClient(url!.trim(), publishableKey!.trim(), {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+      },
+    })
   }
   return client
 }
