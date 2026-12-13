@@ -7,11 +7,12 @@ import {
 import './MapLegend.css'
 
 export type BasemapMode = 'light' | 'satellite'
-export type ViewMode = 'map' | 'school'
+export type ViewMode = 'map' | 'school' | 'queue'
 
 type Props = {
   viewMode: ViewMode
   onViewModeChange: (mode: ViewMode) => void
+  showQueueView?: boolean
   basemap: BasemapMode
   onBasemapChange: (mode: BasemapMode) => void
   mapMetric: MapMetricId
@@ -21,6 +22,7 @@ type Props = {
 export function MapLegend({
   viewMode,
   onViewModeChange,
+  showQueueView = false,
   basemap,
   onBasemapChange,
   mapMetric = defaultMapMetricId,
@@ -68,6 +70,16 @@ export function MapLegend({
           >
             School View
           </button>
+          {showQueueView ? (
+            <button
+              type="button"
+              className="map-legend-toggle-btn"
+              aria-pressed={viewMode === 'queue'}
+              onClick={() => onViewModeChange('queue')}
+            >
+              Queue View
+            </button>
+          ) : null}
         </div>
       </div>
 

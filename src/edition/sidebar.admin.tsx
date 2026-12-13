@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAdminSession } from '../components/auth/adminSession'
-import { useSavedQueueWeights } from '../hooks/useSavedQueueWeights'
+import { useQueueWeights } from '../components/queue/queueWeightsContext'
 import { MetricWeightsTable } from '../components/sidebar/MetricWeightsTable'
 
 /** Signed-in account controls. The public edition renders nothing here. */
@@ -38,8 +38,8 @@ export function DraftNote() {
   )
 }
 
-function QueueMetricEditorForUser({ userId }: { userId: string }) {
-  const saved = useSavedQueueWeights(userId)
+function QueueMetricEditorForUser() {
+  const saved = useQueueWeights()
   const status =
     saved.phase === 'loading'
       ? 'Loading your saved weights…'
@@ -56,7 +56,8 @@ function QueueMetricEditorForUser({ userId }: { userId: string }) {
       </h2>
       <p className="sidebar-section-copy">
         Adjust how each metric contributes to the renovation queue. Expand a
-        metric to set its submetric and adjust its weights. Your changes are
+        metric to set its submetric and adjust its weights. Grey metrics have
+        no school data yet, so their percentages stay locked. Your changes are
         saved to this account.
       </p>
       {saved.phase === 'error' ? (
@@ -90,5 +91,5 @@ function QueueMetricEditorForUser({ userId }: { userId: string }) {
 /** Weight controls only in the admin edition. */
 export function QueueMetricEditor() {
   const { userId } = useAdminSession()
-  return <QueueMetricEditorForUser key={userId} userId={userId} />
+  return <QueueMetricEditorForUser key={userId} />
 }

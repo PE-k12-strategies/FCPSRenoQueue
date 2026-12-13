@@ -1,4 +1,4 @@
-import { facilitySuitabilityColors } from '../../config/legend'
+import { textColorOn } from '../../lib/textColorOn'
 import type { SidebarSubItem } from '../../config/sidebarSections'
 import './SubDataGrid.css'
 
@@ -7,7 +7,7 @@ type Props = {
 }
 
 function badgeTextColor(fill: string): string {
-  return fill === facilitySuitabilityColors.Fair ? '#422006' : '#ffffff'
+  return textColorOn(fill)
 }
 
 /**

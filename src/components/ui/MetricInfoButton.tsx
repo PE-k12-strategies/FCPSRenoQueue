@@ -75,7 +75,9 @@ export function MetricInfoButton({
   const [open, setOpen] = useState(false)
   const [style, setStyle] = useState<PopoverStyle | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const focusedPanel = useRef(false)
   const panelId = `${id}-panel`
   const hasItems = Boolean(items?.length)
 
@@ -112,6 +114,19 @@ export function MetricInfoButton({
       window.removeEventListener('scroll', update, true)
     }
   }, [open, align, hasItems])
+
+  useEffect(() => {
+    if (!open) {
+      if (focusedPanel.current) {
+        focusedPanel.current = false
+        triggerRef.current?.focus()
+      }
+      return
+    }
+    if (!style || focusedPanel.current) return
+    panelRef.current?.focus()
+    focusedPanel.current = true
+  }, [open, style])
 
   useEffect(() => {
     if (!open) return
@@ -153,6 +168,7 @@ export function MetricInfoButton({
             style={style}
             role="dialog"
             aria-label={`${label} definition`}
+            tabIndex={-1}
           >
             <p className="metric-info-popover-title">{label}</p>
             <p className="metric-info-popover-body">{description}</p>
@@ -179,8 +195,9 @@ export function MetricInfoButton({
     <div className="metric-info" ref={wrapRef}>
       <button
         type="button"
+        ref={triggerRef}
         className="metric-info-trigger"
-        aria-label={`About ${label}`}
+        aria-label={`i, about ${label}`}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={toggle}

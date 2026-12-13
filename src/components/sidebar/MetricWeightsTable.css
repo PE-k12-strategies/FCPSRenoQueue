@@ -96,13 +96,23 @@
   color: var(--sidebar-text);
 }
 
+.metric-weights-row.is-locked .metric-weights-label,
+.metric-weights-row.is-locked .metric-weights-expand,
+.metric-weights-row.is-locked .metric-weights-chevron {
+  color: #6b6b6b;
+}
+
+.metric-weights-row.is-locked .metric-weights-expand:hover .metric-weights-label {
+  color: #6b6b6b;
+}
+
 .metric-weights-control {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
   gap: 0.1rem;
   padding: 0.08rem 0.12rem;
-  border: 1px solid rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--control-border);
   border-radius: 2px;
   background: #f5f5f5;
 }
@@ -112,6 +122,25 @@
   background: #fff;
   outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
+}
+
+.metric-weights-control.is-locked,
+.metric-weights-control.is-locked:focus-within {
+  border-color: #bdbdbd;
+  background: #f0f0f0;
+  outline: none;
+}
+
+.metric-weights-control.is-locked .metric-weights-step,
+.metric-weights-control.is-locked .metric-weights-input,
+.metric-weights-control.is-locked .metric-weights-suffix {
+  color: #6b6b6b;
+  cursor: not-allowed;
+}
+
+.metric-weights-control.is-locked .metric-weights-step:hover {
+  background: transparent;
+  color: #6b6b6b;
 }
 
 .metric-weights-step {
@@ -168,6 +197,11 @@
 
 .metric-weights-input:focus {
   outline: none;
+}
+
+.metric-weights-input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
 }
 
 .metric-weights-suffix {

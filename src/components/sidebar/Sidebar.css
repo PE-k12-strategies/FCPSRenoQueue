@@ -206,7 +206,7 @@
 .sidebar-search-icon {
   position: absolute;
   left: 0.1rem;
-  color: #8a8a8a;
+  color: var(--sidebar-heading);
   pointer-events: none;
 }
 
@@ -216,7 +216,7 @@
   padding: 0.55rem 0.15rem 0.55rem 2.1rem;
   border-radius: 0;
   border: none;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid var(--control-border);
   background: transparent;
   font: inherit;
   font-size: 0.8125rem;
@@ -238,7 +238,7 @@
   z-index: 1;
   min-height: 1.6rem;
   padding: 0.15rem 0.4rem;
-  border: 1px solid rgba(0, 0, 0, 0.16);
+  border: 1px solid var(--control-border);
   border-radius: 2px;
   background: #fff;
   font: inherit;
@@ -291,7 +291,7 @@
   max-height: 14rem;
   overflow: auto;
   background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  border: 1px solid var(--control-border);
   border-radius: 6px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
   scrollbar-width: thin;

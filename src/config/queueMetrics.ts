@@ -44,6 +44,8 @@ export type QueueMetricRow = {
   id: QueueMetricId
   label: string
   description: string
+  /** False when no school dataset feeds this metric yet. */
+  hasSchoolData: boolean
   subMetrics?: QueueSubMetricRow[]
 }
 
@@ -51,12 +53,14 @@ export const queueMetricRows: QueueMetricRow[] = [
   {
     id: 'campusAge',
     label: 'Campus Age',
+    hasSchoolData: true,
     description:
       'How old the campus and its major buildings are, relative to expected service life.',
   },
   {
     id: 'facilitiesCondition',
     label: 'Facilities Condition',
+    hasSchoolData: false,
     description:
       'Physical condition of major building systems that affect reliability and maintenance need.',
     subMetrics: [
@@ -85,6 +89,7 @@ export const queueMetricRows: QueueMetricRow[] = [
   {
     id: 'facilitiesSuitability',
     label: 'Facilities Suitability',
+    hasSchoolData: true,
     description:
       'How well the facility supports educational programs through design, space, and adjacency.',
     subMetrics: [
@@ -111,18 +116,21 @@ export const queueMetricRows: QueueMetricRow[] = [
   {
     id: 'relocatables',
     label: 'Relocatables',
+    hasSchoolData: false,
     description:
       'Reliance on relocatable (portable) classrooms relative to permanent instructional space.',
   },
   {
     id: 'equity',
     label: 'Equity',
+    hasSchoolData: false,
     description:
       'How equitably facility conditions and resources are distributed across the school community.',
   },
   {
     id: 'capacity',
     label: 'Capacity',
+    hasSchoolData: true,
     description:
       'How well current enrollment fits design and program capacity (Adopted CIP FY2027–31).',
   },

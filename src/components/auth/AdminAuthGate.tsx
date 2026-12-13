@@ -12,6 +12,7 @@ import type { Session } from '@supabase/supabase-js'
 import { appConfig } from '../../config/appConfig'
 import { getSupabase, getSupabaseConfigError } from '../../lib/supabaseClient'
 import { AdminSessionContext } from './adminSession'
+import { QueueWeightsProvider } from '../queue/QueueWeightsProvider'
 import './AuthGate.css'
 
 type Access = 'pending' | 'yes' | 'no' | 'error'
@@ -240,7 +241,7 @@ export function AdminAuthGate({ children }: Props) {
   if (session && access === 'yes') {
     return (
       <AdminSessionContext.Provider value={sessionValue}>
-        {children}
+        <QueueWeightsProvider userId={session.user.id}>{children}</QueueWeightsProvider>
       </AdminSessionContext.Provider>
     )
   }

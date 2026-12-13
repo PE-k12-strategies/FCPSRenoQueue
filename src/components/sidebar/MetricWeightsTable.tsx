@@ -29,17 +29,28 @@ function PercentControl({
   label,
   value,
   onChange,
+  locked = false,
 }: {
   label: string
   value: number
   onChange: (value: number) => void
+  locked?: boolean
 }) {
+  const reason = 'No school data yet'
   return (
-    <div className="metric-weights-control" title="Adjustable weight">
+    <div
+      className={`metric-weights-control${locked ? ' is-locked' : ''}`}
+      title={locked ? reason : 'Adjustable weight'}
+    >
       <button
         type="button"
         className="metric-weights-step"
-        aria-label={`Decrease ${label} weight`}
+        aria-label={
+          locked
+            ? `− ${label} weight unavailable, ${reason}`
+            : `− Decrease ${label} weight`
+        }
+        disabled={locked}
         onClick={() => onChange(clampPercent(value - 1))}
       >
         −
@@ -52,7 +63,12 @@ function PercentControl({
         max={100}
         step={1}
         value={value}
-        aria-label={`${label} weight percent`}
+        disabled={locked}
+        aria-label={
+          locked
+            ? `${label} weight percent, unavailable because this metric has no school data`
+            : `${label} weight percent`
+        }
         onChange={(e) => onChange(clampPercent(Number(e.target.value)))}
       />
       <span className="metric-weights-suffix" aria-hidden>
@@ -61,7 +77,12 @@ function PercentControl({
       <button
         type="button"
         className="metric-weights-step"
-        aria-label={`Increase ${label} weight`}
+        aria-label={
+          locked
+            ? `+ ${label} weight unavailable, ${reason}`
+            : `+ Increase ${label} weight`
+        }
+        disabled={locked}
         onClick={() => onChange(clampPercent(value + 1))}
       >
         +
@@ -114,10 +135,14 @@ export function MetricWeightsTable({
                 : 0
             const subTotalOk = Math.round(subTotal) === 100
 
+            const locked = !row.hasSchoolData
+
             return (
               <tr key={row.id} className="metric-weights-block">
                 <td colSpan={2} className="metric-weights-block-cell">
-                  <div className="metric-weights-row">
+                  <div
+                    className={`metric-weights-row${locked ? ' is-locked' : ''}`}
+                  >
                     <div className="metric-weights-label-wrap">
                       {hasSubs ? (
                         <button
@@ -150,6 +175,7 @@ export function MetricWeightsTable({
                     <PercentControl
                       label={row.label}
                       value={weights[row.id]}
+                      locked={locked}
                       onChange={(value) => onChange(row.id, value)}
                     />
                   </div>
@@ -162,13 +188,17 @@ export function MetricWeightsTable({
                       aria-label={`${row.label} submetrics`}
                     >
                       {row.subMetrics.map((sub) => (
-                        <div key={sub.id} className="metric-weights-row is-sub">
+                        <div
+                          key={sub.id}
+                          className={`metric-weights-row is-sub${locked ? ' is-locked' : ''}`}
+                        >
                           <span className="metric-weights-label">
                             {sub.label}
                           </span>
                           <PercentControl
                             label={`${row.label} ${sub.label}`}
                             value={subWeights[parentKey][sub.id as never]}
+                            locked={locked}
                             onChange={(value) =>
                               onSubChange(parentKey, sub.id, value)
                             }
@@ -183,7 +213,7 @@ export function MetricWeightsTable({
                           {Math.round(subTotal)}%
                         </span>
                       </div>
-                      {!subTotalOk ? (
+                      {!locked && !subTotalOk ? (
                         <p
                           className="metric-weights-hint"
                           role="status"

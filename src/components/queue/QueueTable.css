@@ -1,0 +1,202 @@
+.queue-view {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: auto;
+  background: var(--shell-bg);
+  background-image:
+    radial-gradient(ellipse 120% 90% at 0% 0%, var(--shell-tint-1), transparent 52%),
+    radial-gradient(ellipse 90% 70% at 100% 100%, var(--shell-tint-2), transparent 48%);
+}
+
+.queue-view-dashboard {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: var(--inset-gap);
+  padding-left: calc(var(--main-content-inset, 33%) + var(--inset-gap));
+  padding-top: max(var(--inset-gap), 4.5rem);
+}
+
+.queue-view-header {
+  margin-bottom: 0.85rem;
+  padding-right: min(18rem, 34%);
+}
+
+.queue-view-kicker {
+  margin: 0 0 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sidebar-muted);
+}
+
+.queue-view-title {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sidebar-heading);
+}
+
+.queue-view-body,
+.queue-view-status {
+  margin: 0;
+  max-width: 46rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--sidebar-muted);
+}
+
+.queue-view-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.65rem 0.85rem;
+  margin: 0.9rem 0 0.7rem;
+}
+
+.queue-view-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sidebar-muted);
+}
+
+.queue-view-filter select {
+  min-height: 2rem;
+  min-width: 9rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--sidebar-heading);
+}
+
+.queue-view-count {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--sidebar-heading);
+}
+
+.queue-view-export {
+  margin-left: auto;
+  min-height: 2rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  background: var(--sidebar-heading);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.queue-view-export:hover {
+  background: #000;
+}
+
+.queue-view-retry {
+  margin-left: 0.35rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--sidebar-heading);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.queue-view-scroll {
+  overflow: visible;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.queue-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--sidebar-heading);
+}
+
+.queue-table th,
+.queue-table td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.queue-table thead th {
+  position: sticky;
+  top: 3.4rem;
+  z-index: 1;
+  background: #f7f7f7;
+  font-weight: 700;
+}
+
+.queue-table thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.queue-table tbody th {
+  font-weight: 700;
+}
+
+.queue-table tbody tr.is-selected {
+  background: rgba(255, 107, 74, 0.12);
+}
+
+.queue-table-school {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.queue-table-school:hover {
+  text-decoration: underline;
+}
+
+.queue-table-score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.queue-table-empty {
+  padding: 1rem 0.7rem;
+  color: var(--sidebar-muted);
+  white-space: normal;
+}

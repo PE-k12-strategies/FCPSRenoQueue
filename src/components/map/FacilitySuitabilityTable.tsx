@@ -12,6 +12,7 @@ import {
   scoreToFacilitySuitability,
   scoreToFacilitySuitabilityBand,
 } from '../../lib/facilitySuitability'
+import { textColorOn } from '../../lib/textColorOn'
 import { MetricInfoButton } from '../ui/MetricInfoButton'
 import './FacilitySuitabilityTable.css'
 
@@ -20,7 +21,7 @@ type Props = {
 }
 
 function badgeTextColor(fill: string): string {
-  return fill === facilitySuitabilityColors.Fair ? '#422006' : '#ffffff'
+  return textColorOn(fill)
 }
 
 function overallCategoryFor(

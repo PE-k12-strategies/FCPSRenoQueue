@@ -8,6 +8,7 @@ import type {
 } from '../../lib/districtOverview'
 import type { CapacityUtilizationRating } from '../../lib/capacityUtilization'
 import type { FacilitySuitabilityRating } from '../../lib/facilitySuitability'
+import { CapacityStackedBar } from './CapacityStackedBar'
 import { SuitabilityDonut } from './SuitabilityDonut'
 import './DistrictOverview.css'
 
@@ -67,14 +68,13 @@ export function DistrictOverview({
             ? `${capacity.ratedCount} of ${capacity.totalSchools} schools rated`
             : 'Loading capacity utilization…'}
         </p>
-        <SuitabilityDonut
+        <CapacityStackedBar
           rows={capacity.rows}
           ratedCount={capacity.ratedCount}
           selectedRating={selectedCapacity}
           onSelectRating={onSelectCapacity}
           colors={capacityUtilizationColors}
-          chartTitle="Capacity Utilization by school count"
-          groupAriaLabel="Filter map by capacity utilization. Activate a segment or legend row to filter."
+          groupAriaLabel="Capacity utilization by school count. Activate a bar segment or legend row to filter the map."
           legendAriaLabel="Capacity utilization breakdown"
         />
       </div>

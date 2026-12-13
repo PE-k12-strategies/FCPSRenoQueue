@@ -1,0 +1,123 @@
+.draft-watermark {
+  position: absolute;
+  z-index: 2;
+  /* Stay in the open map, to the right of the floating sidebar. */
+  left: var(--main-content-inset, 33%);
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  /* Keep the words off the legend, zoom controls, and attribution. */
+  padding: 5.5rem 5.25rem 5.5rem 1.25rem;
+  pointer-events: none;
+  user-select: none;
+  overflow: hidden;
+}
+
+.draft-watermark-mark {
+  transform: rotate(-16deg);
+  text-align: center;
+}
+
+.draft-watermark-kicker {
+  display: block;
+  font-size: clamp(2.4rem, 4.8vw, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  line-height: 1;
+  color: rgba(17, 17, 17, 0.24);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.85),
+    0 0 8px rgba(255, 255, 255, 0.55);
+}
+
+.draft-watermark-copy {
+  display: block;
+  margin-top: 1.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.55);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 0 10px rgba(255, 255, 255, 0.65);
+}
+
+.draft-watermark--on-dark .draft-watermark-kicker {
+  color: rgba(255, 255, 255, 0.55);
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(0, 0, 0, 0.55);
+}
+
+.draft-watermark--on-dark .draft-watermark-copy {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(0, 0, 0, 0.6);
+}
+
+.draft-watermark--compact {
+  place-items: end end;
+  padding: 0 1.5rem 1.35rem 0;
+}
+
+.draft-watermark--compact .draft-watermark-mark {
+  transform: rotate(-10deg);
+}
+
+.draft-watermark--compact .draft-watermark-kicker {
+  font-size: 1.7rem;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+}
+
+.draft-watermark--compact .draft-watermark-copy {
+  margin-top: 0.45rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+}
+
+@media (prefers-contrast: more) {
+  .draft-watermark-kicker {
+    color: #111;
+    text-shadow: none;
+  }
+
+  .draft-watermark-copy {
+    color: #111;
+    text-shadow: 0 0 6px #fff;
+  }
+
+  .draft-watermark--on-dark .draft-watermark-kicker,
+  .draft-watermark--on-dark .draft-watermark-copy {
+    color: #fff;
+    text-shadow: 0 0 6px #000;
+  }
+}
+
+@media (max-width: 720px) {
+  .draft-watermark {
+    left: 0;
+    padding: 4.5rem 1rem 4.5rem;
+  }
+
+  .draft-watermark-kicker {
+    letter-spacing: 0.22em;
+    text-indent: 0.22em;
+  }
+
+  .draft-watermark--compact {
+    padding: 0 0.85rem 1rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draft-watermark-mark {
+    transform: none;
+  }
+}

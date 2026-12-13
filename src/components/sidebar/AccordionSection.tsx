@@ -1,4 +1,4 @@
-import { facilitySuitabilityColors } from '../../config/legend'
+import { textColorOn } from '../../lib/textColorOn'
 import type { SidebarSection } from '../../config/sidebarSections'
 import { SubDataGrid } from './SubDataGrid'
 import './AccordionSection.css'
@@ -10,7 +10,7 @@ type Props = {
 }
 
 function statusLabelColor(fill: string): string {
-  return fill === facilitySuitabilityColors.Fair ? '#422006' : '#ffffff'
+  return textColorOn(fill)
 }
 
 export function AccordionSection({ section, expanded, onToggle }: Props) {

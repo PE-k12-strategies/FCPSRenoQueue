@@ -32,6 +32,8 @@
   --accent-muted: rgba(255, 107, 74, 0.18);
   --accent-ring: #9a3412;
   --focus-ring: #9a3412;
+  /* Interactive edges need 3:1 against white (WCAG 2.1 AA, 1.4.11). */
+  --control-border: #737373;
 
   --radius-sm: 12px;
   --radius-md: 22px;

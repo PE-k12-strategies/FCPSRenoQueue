@@ -125,17 +125,7 @@ export function SuitabilityDonut<T extends string>({
                       ? 'suitability-donut-slice is-selected'
                       : 'suitability-donut-slice'
                 }
-                role="button"
-                tabIndex={0}
-                aria-pressed={isSelected}
-                aria-label={`Filter map to ${row.rating}: ${row.count} schools (${row.percent}%)`}
                 onClick={() => toggleRating(row.rating)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault()
-                    toggleRating(row.rating)
-                  }
-                }}
               />
             )
           })}
@@ -174,7 +164,7 @@ export function SuitabilityDonut<T extends string>({
         </div>
       ) : (
         <p className="suitability-donut-hint">
-          Click a segment or row to filter the map.
+          Choose a row, or click a segment, to filter the map.
         </p>
       )}
 

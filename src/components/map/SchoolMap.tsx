@@ -8,6 +8,7 @@ import Map, {
   type MapRef,
 } from 'react-map-gl/mapbox'
 import 'mapbox-gl/dist/mapbox-gl.css'
+import type { FeatureCollection, GeoJsonProperties, Geometry } from 'geojson'
 import {
   defaultMapMetricId,
   getMapMetric,
@@ -26,14 +27,18 @@ import {
   type FacilitySuitabilityRating,
 } from '../../lib/facilitySuitability'
 import { schoolRegionsGeoJsonUrl } from '../../lib/loadSchoolDatasetFromSupabase'
+import { normalizeRegionsGeoJson } from '../../lib/normalizeRegionsGeoJson'
 import type { SchoolFeatureCollection } from '../../types/data'
+import { DraftWatermark } from './DraftWatermark'
 import { MapLegend, type BasemapMode, type ViewMode } from './MapLegend'
+import { QueueTable } from '../queue/QueueTable'
 import {
   RegionPopup,
   SchoolPopup,
   type SelectedSchool,
 } from './SchoolPopup'
 import { SchoolView } from './SchoolView'
+import './DraftWatermark.css'
 import './SchoolMap.css'
 
 const MAP_STYLE_LIGHT = 'mapbox://styles/mapbox/light-v11'
@@ -65,7 +70,7 @@ function schoolIdFromProps(props: Record<string, unknown> | null | undefined) {
 
 function regionNameFromProps(props: Record<string, unknown> | null | undefined) {
   if (!props) return 'SCHOOL REGION: —'
-  const region = props.REGION
+  const region = props.REGION ?? props.Region ?? props.region
   if (region == null || region === '') return 'SCHOOL REGION: —'
   return `SCHOOL REGION: ${region}`
 }
@@ -94,9 +99,30 @@ export function SchoolMap({
   const [selectedRegion, setSelectedRegion] = useState<SelectedRegion | null>(
     null,
   )
+  const [regions, setRegions] = useState<FeatureCollection<
+    Geometry,
+    GeoJsonProperties
+  > | null>(null)
   const mapStyle =
     basemap === 'satellite' ? MAP_STYLE_SATELLITE : MAP_STYLE_LIGHT
   const activeMetric = getMapMetric(mapMetric)
+
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(SCHOOL_REGIONS_URL, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Regions GeoJSON ${response.status}`)
+        return response.json()
+      })
+      .then((payload: unknown) => {
+        setRegions(normalizeRegionsGeoJson(payload))
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+        setRegions(null)
+      })
+    return () => controller.abort()
+  }, [])
 
   // Keep map legend colors aligned with the active District Overview filter.
   useEffect(() => {
@@ -330,6 +356,7 @@ export function SchoolMap({
     <MapLegend
       viewMode={viewMode}
       onViewModeChange={setViewMode}
+      showQueueView={import.meta.env.VITE_APP_EDITION === 'admin'}
       basemap={basemap}
       onBasemapChange={setBasemap}
       mapMetric={mapMetric}
@@ -337,11 +364,35 @@ export function SchoolMap({
     />
   )
 
+  const draftWatermark = (
+    <DraftWatermark
+      onDark={viewMode === 'map' && basemap === 'satellite'}
+      compact={viewMode !== 'map'}
+    />
+  )
+
+  if (viewMode === 'queue') {
+    return (
+      <div className="school-map-wrap school-map-wrap--dashboard">
+        <QueueTable
+          features={data?.features ?? []}
+          ready={data != null}
+          searchQuery={searchQuery}
+          selectedSchoolId={selectedSchool?.id ?? null}
+          onSelectSchool={onSelectSchool}
+        />
+        {draftWatermark}
+        {legend}
+      </div>
+    )
+  }
+
   // School View replaces the map entirely; left pane stays for school selection.
   if (viewMode === 'school') {
     return (
       <div className="school-map-wrap school-map-wrap--dashboard">
         <SchoolView school={selectedSchool} />
+        {draftWatermark}
         {legend}
       </div>
     )
@@ -361,6 +412,7 @@ export function SchoolMap({
             <code>VITE_MAPBOX_TOKEN</code>. See <code>.env.example</code>.
           </p>
         </div>
+        {draftWatermark}
         {legend}
       </div>
     )
@@ -372,6 +424,7 @@ export function SchoolMap({
         <div className="map-placeholder" role="status" aria-live="polite">
           <p>Loading map data…</p>
         </div>
+        {draftWatermark}
         {legend}
       </div>
     )
@@ -414,7 +467,8 @@ export function SchoolMap({
           }}
         >
           <NavigationControl position="bottom-right" showCompass={false} />
-          <Source id="school-regions" type="geojson" data={SCHOOL_REGIONS_URL}>
+          {regions ? (
+          <Source id="school-regions" type="geojson" data={regions}>
             <Layer
               id={REGION_FILL_LAYER_ID}
               type="fill"
@@ -449,6 +503,7 @@ export function SchoolMap({
               }}
             />
           </Source>
+          ) : null}
           <Source id="school-sites" type="geojson" data={displayData}>
             <Layer
               id={SCHOOL_LAYER_ID}
@@ -476,6 +531,7 @@ export function SchoolMap({
         </Map>
       </div>
 
+      {draftWatermark}
       {legend}
 
       {selectedSchool ? (
