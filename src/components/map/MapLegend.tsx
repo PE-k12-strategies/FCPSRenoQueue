@@ -4,6 +4,7 @@ import {
   mapMetrics,
   type MapMetricId,
 } from '../../config/mapMetrics'
+import type { CategoryShape } from '../../lib/categoryMarkers'
 import './MapLegend.css'
 
 export type BasemapMode = 'light' | 'satellite'
@@ -106,13 +107,9 @@ export function MapLegend({
           </div>
 
           <ul className="map-legend-list" aria-label={`${metric.label} legend`}>
-            {metric.legendItems.map(({ id, label, color }) => (
+            {metric.legendItems.map(({ id, label, color, shape }) => (
               <li key={id} className="map-legend-row">
-                <span
-                  className="map-legend-swatch"
-                  style={{ background: color }}
-                  aria-hidden
-                />
+                <CategoryShapeMark shape={shape} color={color} />
                 <span>{label}</span>
               </li>
             ))}
@@ -148,5 +145,60 @@ export function MapLegend({
         </>
       ) : null}
     </section>
+  )
+}
+
+function starPoints(): string {
+  const points: string[] = []
+  for (let i = 0; i < 10; i += 1) {
+    const radius = i % 2 === 0 ? 6.6 : 2.8
+    const angle = -Math.PI / 2 + (i * Math.PI) / 5
+    points.push(
+      `${(8 + Math.cos(angle) * radius).toFixed(2)},${(8 + Math.sin(angle) * radius).toFixed(2)}`,
+    )
+  }
+  return points.join(' ')
+}
+
+function CategoryShapeMark({
+  shape,
+  color,
+}: {
+  shape: CategoryShape
+  color: string
+}) {
+  const stroke = '#525252'
+  if (shape === 'circle') {
+    return (
+      <svg className="map-legend-swatch" viewBox="0 0 16 16" aria-hidden>
+        <circle cx="8" cy="8" r="5.2" fill={color} stroke={stroke} strokeWidth="1.1" />
+      </svg>
+    )
+  }
+  if (shape === 'square') {
+    return (
+      <svg className="map-legend-swatch" viewBox="0 0 16 16" aria-hidden>
+        <rect x="3" y="3" width="10" height="10" fill={color} stroke={stroke} strokeWidth="1.1" />
+      </svg>
+    )
+  }
+  if (shape === 'diamond') {
+    return (
+      <svg className="map-legend-swatch" viewBox="0 0 16 16" aria-hidden>
+        <polygon points="8,1.6 14.2,8 8,14.4 1.8,8" fill={color} stroke={stroke} strokeWidth="1.1" />
+      </svg>
+    )
+  }
+  if (shape === 'triangle') {
+    return (
+      <svg className="map-legend-swatch" viewBox="0 0 16 16" aria-hidden>
+        <polygon points="8,1.8 14.4,14 1.6,14" fill={color} stroke={stroke} strokeWidth="1.1" />
+      </svg>
+    )
+  }
+  return (
+    <svg className="map-legend-swatch" viewBox="0 0 16 16" aria-hidden>
+      <polygon points={starPoints()} fill={color} stroke={stroke} strokeWidth="1.1" />
+    </svg>
   )
 }

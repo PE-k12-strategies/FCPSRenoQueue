@@ -12,6 +12,7 @@ import type { FeatureCollection, GeoJsonProperties, Geometry } from 'geojson'
 import {
   defaultMapMetricId,
   getMapMetric,
+  mapMetrics,
   type MapMetricId,
 } from '../../config/mapMetrics'
 import { boundsFromPoints } from '../../lib/geoBounds'
@@ -26,6 +27,10 @@ import {
   facilitySuitabilityProperty,
   type FacilitySuitabilityRating,
 } from '../../lib/facilitySuitability'
+import {
+  ensureMarkerImage,
+  fallbackMarkerIconId,
+} from '../../lib/categoryMarkers'
 import { schoolRegionsGeoJsonUrl } from '../../lib/loadSchoolDatasetFromSupabase'
 import { normalizeRegionsGeoJson } from '../../lib/normalizeRegionsGeoJson'
 import type { SchoolFeatureCollection } from '../../types/data'
@@ -92,6 +97,7 @@ export function SchoolMap({
   const token = import.meta.env.VITE_MAPBOX_TOKEN as string | undefined
   const mapRef = useRef<MapRef>(null)
   const mapStageRef = useRef<HTMLDivElement>(null)
+  const markerIconsBound = useRef(false)
   const [viewMode, setViewMode] = useState<ViewMode>('map')
   const [basemap, setBasemap] = useState<BasemapMode>('light')
   const [mapMetric, setMapMetric] = useState<MapMetricId>(defaultMapMetricId)
@@ -435,9 +441,9 @@ export function SchoolMap({
   return (
     <div className="school-map-wrap">
       <p className="visually-hidden" id="map-instructions">
-        Interactive map of school sites colored by facility suitability. Use
-        search or Browse schools in the sidebar to select a school with the
-        keyboard. Map zoom controls are available after the map canvas.
+        Interactive map of school sites. Each category uses its own color and
+        shape. Use search or Browse schools in the sidebar to select a school
+        with the keyboard. Map zoom controls are available after the map canvas.
       </p>
       <div
         ref={mapStageRef}
@@ -463,6 +469,25 @@ export function SchoolMap({
           onMouseMove={onMouseMove}
           onClick={onClick}
           onLoad={() => {
+            const map = mapRef.current?.getMap()
+            if (map) {
+              const refreshIcons = () => {
+                for (const metric of mapMetrics) {
+                  for (const item of metric.legendItems) {
+                    ensureMarkerImage(map, item.iconId)
+                  }
+                }
+                ensureMarkerImage(map, fallbackMarkerIconId)
+              }
+              if (!markerIconsBound.current) {
+                markerIconsBound.current = true
+                map.on('styleimagemissing', (event) => {
+                  ensureMarkerImage(map, event.id)
+                })
+                map.on('style.load', refreshIcons)
+              }
+              refreshIcons()
+            }
             queueMicrotask(resizeMap)
           }}
         >
@@ -507,24 +532,20 @@ export function SchoolMap({
           <Source id="school-sites" type="geojson" data={displayData}>
             <Layer
               id={SCHOOL_LAYER_ID}
-              type="circle"
+              type="symbol"
+              layout={{
+                'icon-image': activeMetric.iconExpression,
+                'icon-size': [
+                  'case',
+                  ['==', ['to-string', ['get', 'FCPS_School ID']], selectedId],
+                  0.66,
+                  0.52,
+                ],
+                'icon-allow-overlap': true,
+                'icon-ignore-placement': true,
+              }}
               paint={{
-                'circle-radius': [
-                  'case',
-                  ['==', ['to-string', ['get', 'FCPS_School ID']], selectedId],
-                  9,
-                  7,
-                ],
-                'circle-color': activeMetric.colorExpression,
-                'circle-stroke-width': [
-                  'case',
-                  ['==', ['to-string', ['get', 'FCPS_School ID']], selectedId],
-                  2,
-                  1.5,
-                ],
-                'circle-stroke-color': '#ffffff',
-                'circle-opacity': circleOpacity,
-                'circle-stroke-opacity': circleOpacity,
+                'icon-opacity': circleOpacity,
               }}
             />
           </Source>
