@@ -10,11 +10,11 @@ import {
 } from './facilitySuitability'
 
 export const facilitySuitabilityRatings: FacilitySuitabilityRating[] = [
-  'Lowest Priority',
-  'Low Priority',
-  'Medium Priority',
-  'High Priority',
-  'Highest Priority',
+  'Excellent',
+  'Good',
+  'Fair',
+  'Poor',
+  'Critical',
 ]
 
 export const capacityUtilizationRatings: CapacityUtilizationRating[] = [

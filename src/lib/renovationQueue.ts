@@ -17,11 +17,11 @@ import {
 const SERVICE_LIFE_YEARS = 75
 
 const PRIORITY_NEED = {
-  'Highest Priority': 100,
-  'High Priority': 75,
-  'Medium Priority': 50,
-  'Low Priority': 25,
-  'Lowest Priority': 0,
+  Critical: 100,
+  Poor: 75,
+  Fair: 50,
+  Good: 25,
+  Excellent: 0,
 } as const
 
 export type QueueMetricCell = {

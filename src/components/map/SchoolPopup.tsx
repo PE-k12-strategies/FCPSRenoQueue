@@ -2,7 +2,9 @@ import { useCallback, useId, useLayoutEffect, useState } from 'react'
 import {
   capacityUtilizationColors,
   facilitySuitabilityColors,
-  type SuitabilityColorKey,
+  facilitySuitabilityOverallColors,
+  type FacilitySuitabilityBand,
+  type FacilitySuitabilityRating,
 } from '../../config/legend'
 import {
   schoolDisplayFields,
@@ -21,12 +23,18 @@ import { AccordionSection } from '../sidebar/AccordionSection'
 import type { SidebarSection } from '../../config/sidebarSections'
 import './SchoolPopup.css'
 
-function ratingColor(rating: string | undefined): string | undefined {
+function ratingColor(
+  rating: string | undefined,
+  scale: 'overall' | 'band' | 'capacity',
+): string | undefined {
   if (!rating) return undefined
-  if (rating in facilitySuitabilityColors) {
-    return facilitySuitabilityColors[rating as SuitabilityColorKey]
+  if (scale === 'overall' && rating in facilitySuitabilityOverallColors) {
+    return facilitySuitabilityOverallColors[rating as FacilitySuitabilityRating]
   }
-  if (rating in capacityUtilizationColors) {
+  if (scale === 'band' && rating in facilitySuitabilityColors) {
+    return facilitySuitabilityColors[rating as FacilitySuitabilityBand]
+  }
+  if (scale === 'capacity' && rating in capacityUtilizationColors) {
     return capacityUtilizationColors[rating as CapacityUtilizationRating]
   }
   return undefined
@@ -76,7 +84,7 @@ function buildMetricSection(
       rows.push({
         label,
         value: category,
-        color: ratingColor(category),
+        color: ratingColor(category, 'band'),
       })
     }
   }
@@ -87,7 +95,7 @@ function buildMetricSection(
       rows.push({
         label: 'Utilization Category',
         value: utilCategory,
-        color: ratingColor(utilCategory),
+        color: ratingColor(utilCategory, 'capacity'),
       })
     }
   }
@@ -129,7 +137,10 @@ function buildMetricSection(
     id: section.id,
     title: section.title,
     statusTag,
-    statusTagColor: ratingColor(statusTag),
+    statusTagColor: ratingColor(
+      statusTag,
+      section.id === 'capacity' ? 'capacity' : 'overall',
+    ),
     body: section.body,
     subItems: rows,
   }

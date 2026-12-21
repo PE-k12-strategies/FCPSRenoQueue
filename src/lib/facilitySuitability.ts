@@ -7,26 +7,40 @@ export const fsScoreField = 'FS_Score' as const
 export const facilitySuitabilityProperty = 'facility_suitability' as const
 
 /**
- * Overall Facility Suitability priorities from Supabase `FS_Score`
- * (pre-labeled in source data).
+ * Overall Facility Suitability labels from Supabase `FS_Score`.
+ * Critical schools have the lowest scores. Excellent schools have the highest.
+ * Older priority labels are accepted and shown as the matching new label.
  */
 export type FacilitySuitabilityRating =
-  | 'Lowest Priority'
-  | 'Low Priority'
-  | 'Medium Priority'
-  | 'High Priority'
-  | 'Highest Priority'
+  | 'Excellent'
+  | 'Good'
+  | 'Fair'
+  | 'Poor'
+  | 'Critical'
 
 /** Design Features / Program Adjacency / Space Sufficiency score bands. */
 export type FacilitySuitabilityBand = 'Good' | 'Fair' | 'Poor' | 'Deficient'
 
 const facilitySuitabilityRatings = [
-  'Lowest Priority',
-  'Low Priority',
-  'Medium Priority',
-  'High Priority',
-  'Highest Priority',
+  'Excellent',
+  'Good',
+  'Fair',
+  'Poor',
+  'Critical',
 ] as const satisfies readonly FacilitySuitabilityRating[]
+
+const facilitySuitabilityAliases: Record<string, FacilitySuitabilityRating> = {
+  Excellent: 'Excellent',
+  Good: 'Good',
+  Fair: 'Fair',
+  Poor: 'Poor',
+  Critical: 'Critical',
+  'Lowest Priority': 'Excellent',
+  'Low Priority': 'Good',
+  'Medium Priority': 'Fair',
+  'High Priority': 'Poor',
+  'Highest Priority': 'Critical',
+}
 
 /**
  * Shared score breakpoints for subcategory bands:
@@ -53,24 +67,24 @@ export function parseFacilitySuitabilityRating(
 ): FacilitySuitabilityRating | null {
   if (value == null || value === '') return null
   const s = String(value).trim()
-  return isFacilitySuitabilityRating(s) ? s : null
+  return facilitySuitabilityAliases[s] ?? null
 }
 
 /**
- * Fallback numeric → priority mapping (only if FS_Score is still numeric).
+ * Fallback numeric → label mapping (only if FS_Score is still numeric).
  * Prefer labeled FS_Score values from Supabase when present.
+ * Higher scores map to Excellent. Lower scores map to Critical.
  */
 export function scoreToFacilitySuitability(
   score: number,
 ): FacilitySuitabilityRating {
   const bands: FacilitySuitabilityRating[] = [
-    'Lowest Priority',
-    'Low Priority',
-    'Medium Priority',
-    'High Priority',
+    'Excellent',
+    'Good',
+    'Fair',
+    'Poor',
   ]
-  // Map 4 numeric bands onto the first four labels; worst numeric → Highest.
-  if (score <= 0.6) return 'Highest Priority'
+  if (score <= 0.6) return 'Critical'
   return bands[scoreBandIndex(score)]
 }
 

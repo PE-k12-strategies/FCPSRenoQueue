@@ -28,43 +28,52 @@ export type SuitabilityColorKey =
   | FacilitySuitabilityRating
   | FacilitySuitabilityBand
 
-export const facilitySuitabilityColors: Record<SuitabilityColorKey, string> = {
-  'Lowest Priority': scoreBandColors.lowest,
-  'Low Priority': scoreBandColors.low,
-  'Medium Priority': scoreBandColors.medium,
-  'High Priority': scoreBandColors.high,
-  'Highest Priority': scoreBandColors.highest,
+/** Overall FS_Score colors. Critical is the high-need end. */
+export const facilitySuitabilityOverallColors: Record<
+  FacilitySuitabilityRating,
+  string
+> = {
+  Excellent: scoreBandColors.lowest,
   Good: scoreBandColors.low,
   Fair: scoreBandColors.medium,
   Poor: scoreBandColors.high,
-  Deficient: scoreBandColors.highest,
+  Critical: scoreBandColors.highest,
 }
+
+/** Subcategory band colors. These words mean the score band, not the overall label. */
+export const facilitySuitabilityColors: Record<FacilitySuitabilityBand, string> =
+  {
+    Good: scoreBandColors.low,
+    Fair: scoreBandColors.medium,
+    Poor: scoreBandColors.high,
+    Deficient: scoreBandColors.highest,
+  }
 
 export const facilitySuitabilityLegendItems: {
   rating: FacilitySuitabilityRating
   label: string
 }[] = [
-  { rating: 'Lowest Priority', label: 'Lowest Priority' },
-  { rating: 'Low Priority', label: 'Low Priority' },
-  { rating: 'Medium Priority', label: 'Medium Priority' },
-  { rating: 'High Priority', label: 'High Priority' },
-  { rating: 'Highest Priority', label: 'Highest Priority' },
+  { rating: 'Excellent', label: 'Excellent' },
+  { rating: 'Good', label: 'Good' },
+  { rating: 'Fair', label: 'Fair' },
+  { rating: 'Poor', label: 'Poor' },
+  { rating: 'Critical', label: 'Critical' },
 ]
 
-/** Mapbox expression for circle fill color from Facility Suitability. */
+/** Mapbox expression for marker color from Facility Suitability. */
 export const circleColorExpression: ExpressionSpecification = [
   'match',
   ['get', facilitySuitabilityProperty],
-  'Lowest Priority',
-  facilitySuitabilityColors['Lowest Priority'],
-  'Low Priority',
-  facilitySuitabilityColors['Low Priority'],
-  'Medium Priority',
-  facilitySuitabilityColors['Medium Priority'],
-  'High Priority',
-  facilitySuitabilityColors['High Priority'],
-  'Highest Priority',
-  facilitySuitabilityColors['Highest Priority'],
+  'Excellent',
+  facilitySuitabilityOverallColors.Excellent,
+  'Good',
+  facilitySuitabilityOverallColors.Good,
+  'Fair',
+  facilitySuitabilityOverallColors.Fair,
+  'Poor',
+  facilitySuitabilityOverallColors.Poor,
+  'Critical',
+  facilitySuitabilityOverallColors.Critical,
   '#94a3b8',
 ]
 

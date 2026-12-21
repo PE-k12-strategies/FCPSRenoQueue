@@ -1,7 +1,7 @@
 /**
  * Hierarchical Facility Suitability metrics for School View.
  * Field keys match mapped Supabase `Facility_Suitability` columns.
- * Overall FS_Score uses priority labels from the table; Design Features /
+ * Overall FS_Score uses the suitability labels from the table; Design Features /
  * Program Adjacency / Space Sufficiency use Good–Deficient bands.
  */
 export type SuitabilityMetricNode = {

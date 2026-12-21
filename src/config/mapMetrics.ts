@@ -14,8 +14,8 @@ import {
   capacityUtilizationColors,
   capacityUtilizationLegendItems,
   circleColorExpression,
-  facilitySuitabilityColors,
   facilitySuitabilityLegendItems,
+  facilitySuitabilityOverallColors,
 } from './legend'
 
 /** Metrics that can drive map point coloring. */
@@ -68,7 +68,7 @@ const suitabilityLegend = withShapes(
   facilitySuitabilityLegendItems.map(({ rating, label }) => ({
     id: rating,
     label,
-    color: facilitySuitabilityColors[rating],
+    color: facilitySuitabilityOverallColors[rating],
   })),
 )
 

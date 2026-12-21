@@ -1,6 +1,8 @@
 import {
   facilitySuitabilityColors,
-  type SuitabilityColorKey,
+  facilitySuitabilityOverallColors,
+  type FacilitySuitabilityBand,
+  type FacilitySuitabilityRating,
 } from '../../config/legend'
 import {
   facilitySuitabilityTree,
@@ -27,7 +29,7 @@ function badgeTextColor(fill: string): string {
 function overallCategoryFor(
   props: Record<string, unknown>,
   field: string,
-): SuitabilityColorKey | null {
+): FacilitySuitabilityRating | null {
   const labeled = parseFacilitySuitabilityRating(props[field])
   if (labeled) return labeled
   const score = parseFsScore(props[field])
@@ -38,7 +40,7 @@ function overallCategoryFor(
 function bandCategoryFor(
   props: Record<string, unknown>,
   field: string,
-): SuitabilityColorKey | null {
+): FacilitySuitabilityBand | null {
   const score = parseFsScore(props[field])
   if (score == null) return null
   return scoreToFacilitySuitabilityBand(score)
@@ -46,11 +48,16 @@ function bandCategoryFor(
 
 function CategoryBadge({
   category,
+  scale,
 }: {
-  category: SuitabilityColorKey | null
+  category: FacilitySuitabilityRating | FacilitySuitabilityBand | null
+  scale: 'overall' | 'band'
 }) {
   if (!category) return <span className="fs-table-na">—</span>
-  const color = facilitySuitabilityColors[category]
+  const color =
+    scale === 'overall'
+      ? facilitySuitabilityOverallColors[category as FacilitySuitabilityRating]
+      : facilitySuitabilityColors[category as FacilitySuitabilityBand]
   return (
     <span
       className="fs-table-badge"
@@ -120,7 +127,7 @@ function SubcategoryCard({
           }))}
           as="h4"
         />
-        <CategoryBadge category={category} />
+        <CategoryBadge category={category} scale="band" />
       </header>
 
       <table className="fs-table">
@@ -129,7 +136,10 @@ function SubcategoryCard({
             <tr key={leaf.id} className="fs-table-row">
               <th scope="row">{leaf.label}</th>
               <td>
-                <CategoryBadge category={bandCategoryFor(props, leaf.field)} />
+                <CategoryBadge
+                  category={bandCategoryFor(props, leaf.field)}
+                  scale="band"
+                />
               </td>
             </tr>
           ))}
@@ -152,7 +162,7 @@ export function FacilitySuitabilityTable({ properties }: Props) {
           description={facilitySuitabilityTree.description}
           as="h3"
         />
-        <CategoryBadge category={overall} />
+        <CategoryBadge category={overall} scale="overall" />
       </header>
 
       <div className="fs-card-grid">

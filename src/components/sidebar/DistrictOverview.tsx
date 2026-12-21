@@ -1,6 +1,6 @@
 import {
   capacityUtilizationColors,
-  facilitySuitabilityColors,
+  facilitySuitabilityOverallColors,
 } from '../../config/legend'
 import type {
   CapacityUtilizationSummary,
@@ -54,7 +54,7 @@ export function DistrictOverview({
           ratedCount={suitability.ratedCount}
           selectedRating={selectedSuitability}
           onSelectRating={onSelectSuitability}
-          colors={facilitySuitabilityColors}
+          colors={facilitySuitabilityOverallColors}
           chartTitle="Facilities Suitability by school count"
           groupAriaLabel="Filter map by facility suitability. Activate a segment or legend row to filter."
           legendAriaLabel="Suitability breakdown"
