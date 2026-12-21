@@ -15,6 +15,8 @@ import {
 import type { SchoolFeatureCollection } from '../../types/data'
 import type { SelectedSchool } from '../map/SchoolPopup'
 import footerBrandLogo from '../../assets/branding/perkins-eastman-logo.png'
+import linkLogo from '../../assets/branding/link-strategic-partners.png'
+import aecomLogo from '../../assets/branding/aecom.jpg'
 import { DistrictOverview } from './DistrictOverview'
 import { SchoolBrowseList } from './SchoolBrowseList'
 import './Sidebar.css'
@@ -266,12 +268,43 @@ export function Sidebar({
 
         <footer className="sidebar-footer">
           <AccountMenu />
-          <img
-            className="sidebar-footer-logo"
-            src={footerBrandLogo}
-            alt={appConfig.footerLogoAlt}
-            decoding="async"
-          />
+          <div className="sidebar-footer-brands">
+            <img
+              className="sidebar-footer-logo"
+              src={footerBrandLogo}
+              alt={appConfig.footerLogoAlt}
+              decoding="async"
+            />
+            <section
+              className="sidebar-partnership"
+              aria-labelledby="sidebar-partnership-title"
+            >
+              <h2
+                id="sidebar-partnership-title"
+                className="sidebar-partnership-title"
+              >
+                In partnership
+              </h2>
+              <ul className="sidebar-partnership-logos">
+                <li>
+                  <img
+                    className="sidebar-partnership-logo sidebar-partnership-logo-link"
+                    src={linkLogo}
+                    alt="LINK Strategic Partners"
+                    decoding="async"
+                  />
+                </li>
+                <li>
+                  <img
+                    className="sidebar-partnership-logo sidebar-partnership-logo-aecom"
+                    src={aecomLogo}
+                    alt="AECOM"
+                    decoding="async"
+                  />
+                </li>
+              </ul>
+            </section>
+          </div>
         </footer>
       </div>
     </aside>

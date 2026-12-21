@@ -17,6 +17,17 @@
   overflow: hidden;
 }
 
+@media (max-width: 720px), (max-height: 700px) {
+  .sidebar-inner {
+    overflow-y: auto;
+  }
+
+  .sidebar-body {
+    flex: 1 0 auto;
+    overflow: visible;
+  }
+}
+
 .sidebar-body {
   flex: 1;
   min-height: 0;
@@ -72,7 +83,7 @@
 
 .sidebar-footer {
   flex-shrink: 0;
-  padding: 0.75rem 0 1rem;
+  padding: 0.5rem 0 0.65rem;
   background: #fff;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
@@ -119,11 +130,79 @@
   cursor: progress;
 }
 
+.sidebar-footer-brands {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
 .sidebar-footer-logo {
   display: block;
-  width: 100%;
-  max-width: 7rem;
+  flex-shrink: 0;
+  width: 5.6rem;
   height: auto;
+}
+
+.sidebar-partnership {
+  min-width: 0;
+  margin: 0;
+  padding-left: 0.75rem;
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-partnership-title {
+  margin: 0 0 0.18rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sidebar-muted);
+}
+
+.sidebar-partnership-logos {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-partnership-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.sidebar-partnership-logo-link {
+  height: 1.8rem;
+  width: auto;
+  max-width: 100%;
+}
+
+.sidebar-partnership-logo-aecom {
+  height: 0.92rem;
+  width: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 720px) {
+  .sidebar-footer-brands {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .sidebar-partnership {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .sidebar-partnership-logos {
+    flex-wrap: wrap;
+  }
 }
 
 .sidebar-header {
